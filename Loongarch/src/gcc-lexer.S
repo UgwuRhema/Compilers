@@ -307,7 +307,7 @@ yytext:
 	.ascii	"indentifier: %s\012\000"
 	.align	3
 .LC5:
-	.ascii	"Number: %d\012\000"
+	.ascii	"Number: %g\012\000"
 	.align	3
 .LC6:
 	.ascii	"Unknown: %s\012\000"
@@ -653,12 +653,13 @@ yylex:
 	la.local	$r12,yytext
 	ldptr.d	$r12,$r12,0
 	or	$r4,$r12,$r0
-	pcaddu18i	$r1,%call36(atoi)
+	pcaddu18i	$r1,%call36(atof)
 	jirl	$r1,$r1,0
-	or	$r12,$r4,$r0
-	st.w	$r12,$r22,-76
-	ldptr.w	$r12,$r22,-76
-	or	$r5,$r12,$r0
+	fcvt.s.d	$f0,$f0
+	fst.s	$f0,$r22,-76
+	fld.s	$f0,$r22,-76
+	fcvt.d.s	$f0,$f0
+	movfr2gr.d	$r5,$f0
 	la.local	$r4,.LC5
 	pcaddu18i	$r1,%call36(printf)
 	jirl	$r1,$r1,0

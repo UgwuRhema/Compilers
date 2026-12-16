@@ -792,8 +792,8 @@ case 6:
 YY_RULE_SETUP
 #line 31 "src/lexer.l"
 {
-	int num = atoi(yytext);
-	printf("Number: %d\n", num);
+	float num = atof(yytext);
+	printf("Number: %g\n", num);
 }
 	YY_BREAK
 case 7:
@@ -1779,8 +1779,8 @@ void yyfree (void * ptr )
 
 int main(void)
 {
-	/* Line-buffer stdout so rule output shows up immediately even when
-	 * stdout is a pipe (e.g. run from an IDE or wrapper) instead of a tty. */
+	/* output shows up immediately even when
+	 * stdout is a pipe instead of a tty. */
 	setvbuf(stdout, NULL, _IOLBF, 0);
 	yylex();
 	return 0;
