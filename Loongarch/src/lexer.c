@@ -1779,6 +1779,9 @@ void yyfree (void * ptr )
 
 int main(void)
 {
+	/* Line-buffer stdout so rule output shows up immediately even when
+	 * stdout is a pipe (e.g. run from an IDE or wrapper) instead of a tty. */
+	setvbuf(stdout, NULL, _IOLBF, 0);
 	yylex();
 	return 0;
 }
