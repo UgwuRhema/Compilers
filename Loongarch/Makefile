@@ -8,6 +8,8 @@ LEX := src/lexer.c
 
 OUT := loong-comp
 
+RUN := qemu-loongarch64
+
 all: lex
 	$(CC) $(CFLAGS) -o $(OUT) $(LEX)
 
@@ -15,7 +17,7 @@ lex: src/lexer.l
 	$(FX) -o $(LEX) $(LEXL)
 
 run: $(OUT)
-	./$(OUT)
+	$(RUN) ./$(OUT)
 
 clean:
 	rm -rf $(OUT)

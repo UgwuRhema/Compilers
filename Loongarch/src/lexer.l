@@ -1,9 +1,10 @@
 %{
 #include <stdio.h>
 #include <stdlib.h>
-extern int yylex();
-extern int yywrap();
+extern int yylex(void);
 %}
+
+%option noyywrap noinput nounput
 
 %%
 

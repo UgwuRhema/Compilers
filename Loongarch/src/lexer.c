@@ -339,6 +339,9 @@ void yyfree ( void *  );
 #define YY_AT_BOL() (YY_CURRENT_BUFFER_LVALUE->yy_at_bol)
 
 /* Begin user sect3 */
+
+#define yywrap() (/*CONSTCOND*/1)
+#define YY_SKIP_YYWRAP
 typedef flex_uint8_t YY_CHAR;
 
 FILE *yyin = NULL, *yyout = NULL;
@@ -472,10 +475,10 @@ char *yytext;
 #line 2 "src/lexer.l"
 #include <stdio.h>
 #include <stdlib.h>
-extern int yylex();
-extern int yywrap();
-#line 477 "src/lexer.c"
-#line 478 "src/lexer.c"
+extern int yylex(void);
+#line 479 "src/lexer.c"
+#define YY_NO_INPUT 1
+#line 481 "src/lexer.c"
 
 #define INITIAL 0
 
@@ -535,8 +538,6 @@ extern int yywrap ( void );
 #endif
 
 #ifndef YY_NO_UNPUT
-    
-    static void yyunput ( int c, char *buf_ptr  );
     
 #endif
 
@@ -692,10 +693,10 @@ YY_DECL
 		}
 
 	{
-#line 8 "src/lexer.l"
+#line 9 "src/lexer.l"
 
 
-#line 698 "src/lexer.c"
+#line 699 "src/lexer.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -754,42 +755,42 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 10 "src/lexer.l"
+#line 11 "src/lexer.l"
 {
 	printf("Add keyword\n");	
 }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 14 "src/lexer.l"
+#line 15 "src/lexer.l"
 {
 	printf("Sub keyword\n");
 }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 18 "src/lexer.l"
+#line 19 "src/lexer.l"
 {
 	printf("Div keyword\n");
 }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 22 "src/lexer.l"
+#line 23 "src/lexer.l"
 {
 	printf("Mul keyword\n");
 }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 26 "src/lexer.l"
+#line 27 "src/lexer.l"
 {
 	printf("indentifier: %s\n", yytext);
 }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 30 "src/lexer.l"
+#line 31 "src/lexer.l"
 {
 	int num = atoi(yytext);
 	printf("Number: %d\n", num);
@@ -797,15 +798,15 @@ YY_RULE_SETUP
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 35 "src/lexer.l"
+#line 36 "src/lexer.l"
 { fprintf(stderr, "Unknown: %s\n", yytext); }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 37 "src/lexer.l"
+#line 38 "src/lexer.l"
 ECHO;
 	YY_BREAK
-#line 808 "src/lexer.c"
+#line 809 "src/lexer.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1140,43 +1141,6 @@ static int yy_get_next_buffer (void)
 }
 
 #ifndef YY_NO_UNPUT
-
-    static void yyunput (int c, char * yy_bp )
-{
-	char *yy_cp;
-    
-    yy_cp = (yy_c_buf_p);
-
-	/* undo effects of setting up yytext */
-	*yy_cp = (yy_hold_char);
-
-	if ( yy_cp < YY_CURRENT_BUFFER_LVALUE->yy_ch_buf + 2 )
-		{ /* need to shift things up to make room */
-		/* +2 for EOB chars. */
-		int number_to_move = (yy_n_chars) + 2;
-		char *dest = &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[
-					YY_CURRENT_BUFFER_LVALUE->yy_buf_size + 2];
-		char *source =
-				&YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[number_to_move];
-
-		while ( source > YY_CURRENT_BUFFER_LVALUE->yy_ch_buf )
-			*--dest = *--source;
-
-		yy_cp += (int) (dest - source);
-		yy_bp += (int) (dest - source);
-		YY_CURRENT_BUFFER_LVALUE->yy_n_chars =
-			(yy_n_chars) = (int) YY_CURRENT_BUFFER_LVALUE->yy_buf_size;
-
-		if ( yy_cp < YY_CURRENT_BUFFER_LVALUE->yy_ch_buf + 2 )
-			YY_FATAL_ERROR( "flex scanner push-back overflow" );
-		}
-
-	*--yy_cp = (char) c;
-
-	(yytext_ptr) = yy_bp;
-	(yy_hold_char) = *yy_cp;
-	(yy_c_buf_p) = yy_cp;
-}
 
 #endif
 
@@ -1810,7 +1774,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 37 "src/lexer.l"
+#line 38 "src/lexer.l"
 
 
 int main(void)
