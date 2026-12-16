@@ -472,7 +472,7 @@ char *yytext;
 #line 2 "src/lexer.l"
 #include <stdio.h>
 #include <stdlib.h>
-extern void yylex();
+extern int yylex();
 extern int yywrap();
 #line 477 "src/lexer.c"
 #line 478 "src/lexer.c"
