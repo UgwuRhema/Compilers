@@ -462,10 +462,11 @@ char *yytext;
 #line 2 "src/lexer.l"
 #include <stdio.h>
 #include <stdlib.h>
+#include "par.h"
 extern int yylex(void);
-#line 466 "src/lexer.c"
+#line 467 "src/lexer.c"
 #define YY_NO_INPUT 1
-#line 468 "src/lexer.c"
+#line 469 "src/lexer.c"
 
 #define INITIAL 0
 
@@ -680,10 +681,10 @@ YY_DECL
 		}
 
 	{
-#line 9 "src/lexer.l"
+#line 10 "src/lexer.l"
 
 
-#line 686 "src/lexer.c"
+#line 687 "src/lexer.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -742,42 +743,42 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 11 "src/lexer.l"
+#line 12 "src/lexer.l"
 {
 	printf("Add keyword\n");	
 }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 15 "src/lexer.l"
+#line 16 "src/lexer.l"
 {
 	printf("Sub keyword\n");
 }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 19 "src/lexer.l"
+#line 20 "src/lexer.l"
 {
 	printf("Div keyword\n");
 }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 23 "src/lexer.l"
+#line 24 "src/lexer.l"
 {
 	printf("Mul keyword\n");
 }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 27 "src/lexer.l"
+#line 28 "src/lexer.l"
 {
 	printf("indentifier: %s\n", yytext);
 }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 31 "src/lexer.l"
+#line 32 "src/lexer.l"
 {
 	float num = atof(yytext);
 	printf("Number: %g\n", num);
@@ -786,22 +787,22 @@ YY_RULE_SETUP
 case 7:
 /* rule 7 can match eol */
 YY_RULE_SETUP
-#line 36 "src/lexer.l"
+#line 37 "src/lexer.l"
 {
 	/*let's skip whitespace*/
 }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 40 "src/lexer.l"
+#line 41 "src/lexer.l"
 { fprintf(stderr, "Unknown: %s\n", yytext); }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 42 "src/lexer.l"
+#line 43 "src/lexer.l"
 ECHO;
 	YY_BREAK
-#line 804 "src/lexer.c"
+#line 805 "src/lexer.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1769,7 +1770,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 42 "src/lexer.l"
+#line 43 "src/lexer.l"
 
 
 int main(void)

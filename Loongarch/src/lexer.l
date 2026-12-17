@@ -1,6 +1,8 @@
 %{
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include "par.h"
 extern int yylex(void);
 %}
 
@@ -9,28 +11,29 @@ extern int yylex(void);
 %%
 
 "ADD" {
-	printf("Add keyword\n");	
+	return add_tok;
 }
 
 "SUB" {
-	printf("Sub keyword\n");
+	return sub_tok;
 }
 
 "DIV" {
-	printf("Div keyword\n");
+	return div_tok;
 }
 
 "MUL" {
-	printf("Mul keyword\n");
+	return mul_tok;
 }
 
 [a-zA-Z_][a-zA-Z0-9_]* {
-	printf("indentifier: %s\n", yytext);
+	yylval.str = strdup(yytext);
+	return ident_tok; 
 }
 
 "-"?[0-9]+("."[0-9]+)? {
-	float num = atof(yytext);
-	printf("Number: %g\n", num);
+	yylval.num = atof(yytext);
+	return num_tok;
 }
 
 [ \t\n\r]+ {
@@ -41,11 +44,4 @@ extern int yylex(void);
 
 %%
 
-int main(void)
-{
-	/* output shows up immediately even when
-	 * stdout is a pipe instead of a tty. */
-	setvbuf(stdout, NULL, _IOLBF, 0);
-	yylex();
-	return 0;
-}
+//remove main
