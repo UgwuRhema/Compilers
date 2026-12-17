@@ -33,6 +33,10 @@ extern int yylex(void);
 	printf("Number: %g\n", num);
 }
 
+[ \t\n\r]+ {
+	/*let's skip whitespace*/
+}
+
 . { fprintf(stderr, "Unknown: %s\n", yytext); }
 
 %%
