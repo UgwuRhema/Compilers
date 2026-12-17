@@ -2115,24 +2115,9 @@ yy_init_buffer:
 	ld.d	$r12,$r22,-40
 	st.w	$r0,$r12,48
 .L115:
-	ld.d	$r12,$r22,-48
-	beqz	$r12,.L116
-	ld.d	$r4,$r22,-48
-	pcaddu18i	$r1,%call36(fileno)
-	jirl	$r1,$r1,0
-	or	$r12,$r4,$r0
-	or	$r4,$r12,$r0
-	pcaddu18i	$r1,%call36(isatty)
-	jirl	$r1,$r1,0
-	or	$r12,$r4,$r0
-	ble	$r12,$r0,.L116
-	addi.w	$r12,$r0,1			# 0x1
-	b	.L117
-.L116:
-	or	$r12,$r0,$r0
-.L117:
-	ld.d	$r13,$r22,-40
-	st.w	$r12,$r13,36
+	ld.d	$r12,$r22,-40
+	addi.w	$r13,$r0,1			# 0x1
+	st.w	$r13,$r12,36
 	pcaddu18i	$r1,%call36(__errno_location)
 	jirl	$r1,$r1,0
 	or	$r13,$r4,$r0
@@ -2165,7 +2150,7 @@ yy_flush_buffer:
 	.cfi_def_cfa 22, 0
 	st.d	$r4,$r22,-24
 	ld.d	$r12,$r22,-24
-	beqz	$r12,.L123
+	beqz	$r12,.L121
 	ld.d	$r12,$r22,-24
 	st.w	$r0,$r12,28
 	ld.d	$r12,$r22,-24
@@ -2186,7 +2171,7 @@ yy_flush_buffer:
 	st.w	$r0,$r12,56
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L121
+	beqz	$r12,.L119
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -2194,18 +2179,18 @@ yy_flush_buffer:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	b	.L122
-.L121:
+	b	.L120
+.L119:
 	or	$r12,$r0,$r0
-.L122:
+.L120:
 	ld.d	$r13,$r22,-24
-	bne	$r12,$r13,.L118
+	bne	$r12,$r13,.L116
 	pcaddu18i	$r1,%call36(yy_load_buffer_state)
 	jirl	$r1,$r1,0
-	b	.L118
-.L123:
+	b	.L116
+.L121:
 	nop
-.L118:
+.L116:
 	ld.d	$r1,$r3,24
 	.cfi_restore 1
 	ld.d	$r22,$r3,16
@@ -2232,12 +2217,12 @@ yypush_buffer_state:
 	.cfi_def_cfa 22, 0
 	st.d	$r4,$r22,-24
 	ld.d	$r12,$r22,-24
-	beqz	$r12,.L129
+	beqz	$r12,.L127
 	pcaddu18i	$r1,%call36(yyensure_buffer_stack)
 	jirl	$r1,$r1,0
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L127
+	beqz	$r12,.L125
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -2245,7 +2230,7 @@ yypush_buffer_state:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L127
+	beqz	$r12,.L125
 	la.local	$r12,yy_c_buf_p
 	ldptr.d	$r12,$r12,0
 	la.local	$r13,yy_hold_char
@@ -2271,10 +2256,10 @@ yypush_buffer_state:
 	la.local	$r13,yy_n_chars
 	ldptr.w	$r13,$r13,0
 	st.w	$r13,$r12,28
-.L127:
+.L125:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L128
+	beqz	$r12,.L126
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -2282,13 +2267,13 @@ yypush_buffer_state:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L128
+	beqz	$r12,.L126
 	la.local	$r12,yy_buffer_stack_top
 	ldptr.d	$r12,$r12,0
 	addi.d	$r13,$r12,1
 	la.local	$r12,yy_buffer_stack_top
 	stptr.d	$r13,$r12,0
-.L128:
+.L126:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -2302,10 +2287,10 @@ yypush_buffer_state:
 	la.local	$r12,yy_did_buffer_switch_on_eof
 	addi.w	$r13,$r0,1			# 0x1
 	st.w	$r13,$r12,0
-	b	.L124
-.L129:
+	b	.L122
+.L127:
 	nop
-.L124:
+.L122:
 	ld.d	$r1,$r3,24
 	.cfi_restore 1
 	ld.d	$r22,$r3,16
@@ -2332,7 +2317,7 @@ yypop_buffer_state:
 	.cfi_def_cfa 22, 0
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L137
+	beqz	$r12,.L135
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -2340,10 +2325,10 @@ yypop_buffer_state:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L137
+	beqz	$r12,.L135
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L134
+	beqz	$r12,.L132
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -2351,10 +2336,10 @@ yypop_buffer_state:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	b	.L135
-.L134:
+	b	.L133
+.L132:
 	or	$r12,$r0,$r0
-.L135:
+.L133:
 	or	$r4,$r12,$r0
 	pcaddu18i	$r1,%call36(yy_delete_buffer)
 	jirl	$r1,$r1,0
@@ -2367,16 +2352,16 @@ yypop_buffer_state:
 	stptr.d	$r0,$r12,0
 	la.local	$r12,yy_buffer_stack_top
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L136
+	beqz	$r12,.L134
 	la.local	$r12,yy_buffer_stack_top
 	ldptr.d	$r12,$r12,0
 	addi.d	$r13,$r12,-1
 	la.local	$r12,yy_buffer_stack_top
 	stptr.d	$r13,$r12,0
-.L136:
+.L134:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L130
+	beqz	$r12,.L128
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -2384,16 +2369,16 @@ yypop_buffer_state:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L130
+	beqz	$r12,.L128
 	pcaddu18i	$r1,%call36(yy_load_buffer_state)
 	jirl	$r1,$r1,0
 	la.local	$r12,yy_did_buffer_switch_on_eof
 	addi.w	$r13,$r0,1			# 0x1
 	st.w	$r13,$r12,0
-	b	.L130
-.L137:
+	b	.L128
+.L135:
 	nop
-.L130:
+.L128:
 	ld.d	$r1,$r3,8
 	.cfi_restore 1
 	ldptr.d	$r22,$r3,0
@@ -2424,7 +2409,7 @@ yyensure_buffer_stack:
 	.cfi_def_cfa 22, 0
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	bnez	$r12,.L139
+	bnez	$r12,.L137
 	addi.w	$r12,$r0,1			# 0x1
 	st.d	$r12,$r22,-32
 	ld.d	$r12,$r22,-32
@@ -2437,11 +2422,11 @@ yyensure_buffer_stack:
 	stptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	bnez	$r12,.L140
+	bnez	$r12,.L138
 	la.local	$r4,.LC13
 	pcaddu18i	$r1,%call36(yy_fatal_error)
 	jirl	$r1,$r1,0
-.L140:
+.L138:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	ld.d	$r12,$r22,-32
@@ -2456,14 +2441,14 @@ yyensure_buffer_stack:
 	stptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
 	stptr.d	$r0,$r12,0
-	b	.L138
-.L139:
+	b	.L136
+.L137:
 	la.local	$r12,yy_buffer_stack_max
 	ldptr.d	$r12,$r12,0
 	addi.d	$r13,$r12,-1
 	la.local	$r12,yy_buffer_stack_top
 	ldptr.d	$r12,$r12,0
-	bgtu	$r13,$r12,.L138
+	bgtu	$r13,$r12,.L136
 	addi.w	$r12,$r0,8			# 0x8
 	st.d	$r12,$r22,-24
 	la.local	$r12,yy_buffer_stack_max
@@ -2484,11 +2469,11 @@ yyensure_buffer_stack:
 	stptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	bnez	$r12,.L142
+	bnez	$r12,.L140
 	la.local	$r4,.LC13
 	pcaddu18i	$r1,%call36(yy_fatal_error)
 	jirl	$r1,$r1,0
-.L142:
+.L140:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_max
@@ -2505,7 +2490,7 @@ yyensure_buffer_stack:
 	la.local	$r12,yy_buffer_stack_max
 	ld.d	$r13,$r22,-32
 	stptr.d	$r13,$r12,0
-.L138:
+.L136:
 	ld.d	$r1,$r3,24
 	.cfi_restore 1
 	ld.d	$r22,$r3,16
@@ -2539,33 +2524,33 @@ yy_scan_buffer:
 	st.d	$r5,$r22,-48
 	ld.d	$r13,$r22,-48
 	addi.w	$r12,$r0,1			# 0x1
-	bleu	$r13,$r12,.L144
+	bleu	$r13,$r12,.L142
 	ld.d	$r12,$r22,-48
 	addi.d	$r12,$r12,-2
 	ld.d	$r13,$r22,-40
 	add.d	$r12,$r13,$r12
 	ld.b	$r12,$r12,0
-	bnez	$r12,.L144
+	bnez	$r12,.L142
 	ld.d	$r12,$r22,-48
 	addi.d	$r12,$r12,-1
 	ld.d	$r13,$r22,-40
 	add.d	$r12,$r13,$r12
 	ld.b	$r12,$r12,0
-	beqz	$r12,.L145
-.L144:
+	beqz	$r12,.L143
+.L142:
 	or	$r12,$r0,$r0
-	b	.L146
-.L145:
+	b	.L144
+.L143:
 	addi.w	$r4,$r0,64			# 0x40
 	pcaddu18i	$r1,%call36(yyalloc)
 	jirl	$r1,$r1,0
 	st.d	$r4,$r22,-24
 	ld.d	$r12,$r22,-24
-	bnez	$r12,.L147
+	bnez	$r12,.L145
 	la.local	$r4,.LC14
 	pcaddu18i	$r1,%call36(yy_fatal_error)
 	jirl	$r1,$r1,0
-.L147:
+.L145:
 	ld.d	$r12,$r22,-48
 	slli.w	$r12,$r12,0
 	addi.w	$r12,$r12,-2
@@ -2601,7 +2586,7 @@ yy_scan_buffer:
 	pcaddu18i	$r1,%call36(yy_switch_to_buffer)
 	jirl	$r1,$r1,0
 	ld.d	$r12,$r22,-24
-.L146:
+.L144:
 	or	$r4,$r12,$r0
 	ld.d	$r1,$r3,40
 	.cfi_restore 1
@@ -2683,14 +2668,14 @@ yy_scan_bytes:
 	jirl	$r1,$r1,0
 	st.d	$r4,$r22,-40
 	ld.d	$r12,$r22,-40
-	bnez	$r12,.L151
+	bnez	$r12,.L149
 	la.local	$r4,.LC15
 	pcaddu18i	$r1,%call36(yy_fatal_error)
 	jirl	$r1,$r1,0
-.L151:
+.L149:
 	st.w	$r0,$r22,-20
-	b	.L152
-.L153:
+	b	.L150
+.L151:
 	ldptr.w	$r12,$r22,-20
 	ld.d	$r13,$r22,-56
 	add.d	$r13,$r13,$r12
@@ -2702,12 +2687,12 @@ yy_scan_bytes:
 	ld.w	$r12,$r22,-20
 	addi.w	$r12,$r12,1
 	st.w	$r12,$r22,-20
-.L152:
+.L150:
 	ld.w	$r13,$r22,-20
 	ld.w	$r12,$r22,-60
 	slli.w	$r13,$r13,0
 	slli.w	$r12,$r12,0
-	blt	$r13,$r12,.L153
+	blt	$r13,$r12,.L151
 	ldptr.w	$r12,$r22,-60
 	addi.d	$r12,$r12,1
 	ld.d	$r13,$r22,-40
@@ -2724,11 +2709,11 @@ yy_scan_bytes:
 	jirl	$r1,$r1,0
 	st.d	$r4,$r22,-48
 	ld.d	$r12,$r22,-48
-	bnez	$r12,.L154
+	bnez	$r12,.L152
 	la.local	$r4,.LC16
 	pcaddu18i	$r1,%call36(yy_fatal_error)
 	jirl	$r1,$r1,0
-.L154:
+.L152:
 	ld.d	$r12,$r22,-48
 	addi.w	$r13,$r0,1			# 0x1
 	st.w	$r13,$r12,32
@@ -3067,11 +3052,11 @@ yylex_destroy:
 	.cfi_offset 22, -16
 	addi.d	$r22,$r3,16
 	.cfi_def_cfa 22, 0
-	b	.L176
-.L180:
+	b	.L174
+.L178:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L177
+	beqz	$r12,.L175
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -3079,10 +3064,10 @@ yylex_destroy:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	b	.L178
-.L177:
+	b	.L176
+.L175:
 	or	$r12,$r0,$r0
-.L178:
+.L176:
 	or	$r4,$r12,$r0
 	pcaddu18i	$r1,%call36(yy_delete_buffer)
 	jirl	$r1,$r1,0
@@ -3095,10 +3080,10 @@ yylex_destroy:
 	stptr.d	$r0,$r12,0
 	pcaddu18i	$r1,%call36(yypop_buffer_state)
 	jirl	$r1,$r1,0
-.L176:
+.L174:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
-	beqz	$r12,.L179
+	beqz	$r12,.L177
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r13,$r12,0
 	la.local	$r12,yy_buffer_stack_top
@@ -3106,8 +3091,8 @@ yylex_destroy:
 	slli.d	$r12,$r12,3
 	add.d	$r12,$r13,$r12
 	ldptr.d	$r12,$r12,0
-	bnez	$r12,.L180
-.L179:
+	bnez	$r12,.L178
+.L177:
 	la.local	$r12,yy_buffer_stack
 	ldptr.d	$r12,$r12,0
 	or	$r4,$r12,$r0

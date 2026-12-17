@@ -4,7 +4,7 @@
 extern int yylex(void);
 %}
 
-%option noyywrap noinput nounput
+%option noyywrap noinput nounput always-interactive
 
 %%
 
