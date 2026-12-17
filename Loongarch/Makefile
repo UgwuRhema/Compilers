@@ -15,6 +15,7 @@ all: lex
 
 lex: src/lexer.l
 	$(FX) -o $(LEX) $(LEXL)
+	$(CC) -S $(LEX) -o src/gcc-lexer.S
 
 run: $(OUT)
 	$(RUN) ./$(OUT)
